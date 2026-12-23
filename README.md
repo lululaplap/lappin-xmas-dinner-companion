@@ -45,6 +45,13 @@ Tick the current step before its time is up and the app shows how far ahead you 
 
 In `plan-data.json`, `early` marks a step that can start ahead (with an optional note), `wait` says why one can't, and `ready` lists what it waits for: `{step}` must be ticked, `{step, minutes, timer}` must have been going that long.
 
+## Safeguards
+
+- **Forgotten timers:** timers marked `critical` in the data (Wellingtons, pie) show a warning if they weren't started.
+- **Running late:** a step's `due` warns that food already in the oven keeps cooking, whatever the schedule says.
+- **Stray taps:** double taps, and taps just as the screen changes, are ignored.
+- **Sound:** a red bar shows on every tab if timers are running but the alarm can't sound.
+
 ## Fonts
 
 Brygada 1918 for titles and Figtree for everything else. Both are bundled in `fonts/` under the SIL Open Font License.

@@ -137,7 +137,7 @@ const windowIn = (day, text) => {
 };
 
 /** Plain-English warnings about the shifted schedule. */
-export function warnings(items, day, isDinnerDay) {
+export function warnings(items, day, isDinnerDay, now, p) {
   const out = [];
   const moved = items.filter(it => it.offset || it.extended);
   if (!moved.length) return out;
@@ -148,6 +148,14 @@ export function warnings(items, day, isDinnerDay) {
       `${it.step.milestone.replace(/ served$/, '')} now ${hhmm(it.start)} (planned ${it.step.time}).`).join(' '));
   }
   if (isDinnerDay && miles.some(it => it.offset > 30)) out.push('Consider telling guests.');
+
+  // Moving the schedule doesn't stop what is already in the oven.
+  for (const it of moved) {
+    const d = it.step.due, from = d && items.find(x => x.step.id === d.step);
+    if (!d || p.ticks[it.step.id] || from.start > now) continue;
+    const due = (p.started[`${d.step}:${d.timer}`] || from.start) + d.minutes * MIN;
+    if (it.start > due) out.push(`${d.text} at ${hhmm(due)}.`);
+  }
 
   const clashes = new Map();
   for (const f of items.filter(it => it.step.fixed)) {

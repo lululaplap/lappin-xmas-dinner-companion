@@ -114,6 +114,7 @@
     },
     {
       "id": "24-1115",
+      "due": {"step": "24-1030", "minutes": 45, "timer": 1, "text": "The wings keep roasting: take them out"},
       "wait": "The wings need 45 minutes in the oven",
       "ready": [{"step": "24-1030", "minutes": 45, "timer": 1}, {"step": "24-1045"}],
       "day": "2026-12-24",
@@ -571,6 +572,7 @@
       "timers": [
         {
           "label": "Pie at 180°C, then turn down to 160°C",
+          "critical": true,
           "minutes": 10
         },
         {
@@ -679,7 +681,7 @@
     },
     {
       "id": "25-1530",
-      "early": "The purée reheats at 17:45, so it can be made now",
+      "early": "The purée is reheated before the main, so it can be made now",
       "ready": [{"step": "25-1445"}],
       "day": "2026-12-25",
       "time": "15:30",
@@ -703,7 +705,7 @@
     },
     {
       "id": "25-1545",
-      "wait": "The Wellingtons and oysters stay cold until 15:45",
+      "wait": "The Wellingtons and oysters stay cold a little longer",
       "day": "2026-12-25",
       "time": "15:45",
       "title": "Wellingtons and prunes out, start oysters",
@@ -795,7 +797,7 @@
     },
     {
       "id": "25-1630",
-      "early": "Wash up now, but leave decanting until 16:30",
+      "early": "Wash up now, but leave decanting until its planned time",
       "ready": [{"step": "25-1615"}],
       "day": "2026-12-25",
       "time": "16:30",
@@ -920,6 +922,7 @@
       "timers": [
         {
           "label": "Wellingtons: first probe",
+          "critical": true,
           "minutes": 30
         },
         {
@@ -961,6 +964,7 @@
     },
     {
       "id": "25-1730",
+      "due": {"step": "25-1700", "minutes": 30, "timer": 0, "text": "The Wellingtons keep cooking: still probe them"},
       "wait": "The Wellingtons need their time in the oven",
       "day": "2026-12-25",
       "time": "17:30",
@@ -1000,6 +1004,7 @@
     },
     {
       "id": "25-1745",
+      "due": {"step": "25-1730", "minutes": 15, "timer": 1, "text": "The carrots keep cooking: still take them out"},
       "wait": "Timed to the main",
       "day": "2026-12-25",
       "time": "17:45",

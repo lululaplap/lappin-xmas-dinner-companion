@@ -159,3 +159,4 @@ h2 { font-size: 1.2rem; }
 .probe { background: #98303c; color: #fffaf0; }
 /* You're ahead */
 .ahead-card { border: 1.5px solid var(--good); } .ahead-card h2 { color: var(--good); font-size: 1.35rem; } .ahead-card .row { background: var(--raise); box-shadow: none; } .ahead-card .row + .hint { margin-bottom: 12px; }
+#mute { display: block; width: 100%; min-height: 48px; border: 0; background: #98303c; color: #fffaf0; font-weight: 700; }

@@ -136,7 +136,7 @@ const openItems = () => plan.openItems.filter(o => !P().dismissed[`open:${o.id}`
 
 function warningBanner(day) {
   if (!isPlanDay(day)) return '';
-  const list = warnings(items(day), day, day === plan.days[1].date);
+  const list = warnings(items(day), day, day === plan.days[1].date, now(), P());
   const key = `warn:${list.join('|')}`;
   if (!list.length || P().dismissed[key]) return '';
   return `<div class="banner alert" role="status"><b>Schedule shifted</b>${list.map(w => `<p>${esc(w)}</p>`).join('')}
@@ -196,6 +196,19 @@ function aheadCard(sit) {
     ${pull ? `<p class="hint">Moving steps up leaves anything still cooking, cooling or chilling until it's ready. Prep would finish at ${hhmm(finish)}.</p>` : prepDay ? '' : '<p class="hint">Service times stay the same.</p>'}
     <div class="btns">${pull ? `<button class="btn primary" data-act="pull">Move steps up</button>` : ''}<button class="btn" data-act="dismiss" data-id="ahead:${cur.step.id}">${pull ? 'Keep times' : 'OK'}</button></div></section>`;
 }
+/** A timer that matters was never started: offer it, counted from the step's start. */
+function forgotten() {
+  const day = dayOf(now()), t = now();
+  if (!isPlanDay(day)) return '';
+  return items(day).flatMap(it => it.step.timers.map((tm, i) => {
+    const src = `${it.step.id}:${i}`, due = it.start + tm.minutes * MIN;
+    if (!tm.critical || P().started[src] || P().dismissed[`late:${src}`] || t < it.start + 2 * MIN || t > due + 30 * MIN) return '';
+    const more = due - t > MIN;
+    return `<div class="banner alert"><b>Timer not started: ${esc(tm.label)}</b>
+      <p>${more ? `Planned to be due at ${hhmm(due)}. If it went in later, start the full timer from its step.` : `This was due at ${hhmm(due)}. Check it now.`}</p>
+      <div class="btns">${more ? `<button class="btn primary" data-act="start-late" data-src="${src}">Start, due ${hhmm(due)}</button>` : ''}<button class="btn" data-act="dismiss" data-id="late:${src}">Not needed</button></div></div>`;
+  })).join('');
+}
 const lower = s => s[0].toLowerCase() + s.slice(1);
 /** The 24th only. Null unless something moves by 5 minutes or more. */
 function pullPlan(all) {
@@ -212,7 +225,7 @@ const prepCount = () => {
 
 function viewNow() {
   const sit = situation(), today = dayOf(now());
-  let html = soundBanner() + openItems() + warningBanner(today);
+  let html = soundBanner() + forgotten() + openItems() + warningBanner(today);
 
   if (sit.phase === 'before') {
     return html + `<section class="card hero"><h1>Prep starts in ${live('words', sit.first.start)}</h1></section>
@@ -324,7 +337,7 @@ let shownTab = null, lastKey = '';
 /** Changes only when the schedule position does, so the page redraws then and not every second. */
 function positionKey() {
   const s = situation();
-  return [s.phase, s.cur?.step.id, s.all?.[s.i].step.id, s.phase === 'step' && now() >= s.end, dayOf(now()), now() >= at(plan.days[0].date, '17:30')].join();
+  return [s.phase, s.cur?.step.id, s.all?.[s.i].step.id, s.phase === 'step' && now() >= s.end, dayOf(now()), now() >= at(plan.days[0].date, '17:30'), forgotten().length].join();
 }
 
 function render() {
@@ -364,7 +377,7 @@ function renderTimers() {
   if ($('#tlist')) $('#tlist').innerHTML = html || '<p class="hint">No timers running.</p>';
 }
 
-let testAlert = null;
+let testAlert = null, alarmShown = 0, movedAt = 0;
 function renderAlarm() {
   const el = $('#alarm'), a = testAlert || P().alerts[0];
   T.setAlarm(!!a);
@@ -378,7 +391,7 @@ function renderAlarm() {
     ${more ? `<p>${more} more alarm${more > 1 ? 's' : ''} waiting</p>` : ''}
     <button class="ok" data-act="ok">OK</button>
     ${a.kind === 'done' || a.kind === 'must' ? '<div class="grid two"><button class="btn" data-act="ok" data-min="1">1 more min</button><button class="btn" data-act="ok" data-min="5">5 more min</button></div>' : ''}`;
-  if (el.dataset.id !== a.id) { el.dataset.id = a.id; el.querySelector('.ok').focus(); }
+  if (el.dataset.id !== a.id) { el.dataset.id = a.id; alarmShown = Date.now(); el.querySelector('.ok').focus(); }
 }
 
 /** Every second: text only. */
@@ -398,11 +411,13 @@ function paint() {
     el.style.width = `${Math.min(100, Math.max(0, (t - from) / (to - from) * 100))}%`;
   });
   if ($('#rearm')) $('#rearm').hidden = T.soundReady();
+  $('#mute').hidden = !P().timers.length || (S.settings().sound && T.soundReady());
 }
 
 function tick() {
   const fired = T.fireDue();
-  if (fired || positionKey() !== lastKey) render(); else paint();
+  if (fired || positionKey() !== lastKey) { movedAt = Date.now(); render(); } else paint();
+  if (!lock && Date.now() - wakeTried > 30000) syncWake(); // battery saver can drop it while the page is open
 }
 
 let toastTimer, toastUndo;
@@ -444,11 +459,12 @@ addEventListener('popstate', () => { if (ui.sheet) hideSheet(); if (!S.isSim()) 
 
 // ---- Wake lock --------------------------------------------------------------------------
 
-let lock = null, lockBusy = false;
+let lock = null, lockBusy = false, wakeTried = 0;
 const wakeText = () => !S.settings().wake ? 'The screen may switch off.'
   : lock ? 'On: the screen will stay awake.'
     : 'wakeLock' in navigator ? 'Not active yet. It starts when you tap the page; low power mode can block it.' : 'This browser can’t keep the screen awake. Change auto-lock in your phone’s settings.';
 async function syncWake() {
+  wakeTried = Date.now();
   const want = S.settings().wake && document.visibilityState === 'visible';
   if (want && !lock && !lockBusy && 'wakeLock' in navigator) {
     lockBusy = true;
@@ -512,6 +528,11 @@ const ACTIONS = {
     const made = T.startTimer({ label: t.label, minutes: t.minutes, maxMinutes: t.maxMinutes, src: d.src });
     toast(`Started: ${t.label}`, () => { T.removeTimer(made.id); delete P().started[d.src]; S.save(); });
   },
+  'start-late'(d) {
+    const [id, i] = d.src.split(':'), tm = stepById(id).timers[i], it = items(stepById(id).day).find(x => x.step.id === id);
+    T.startTimer({ label: tm.label, minutes: (it.start + tm.minutes * MIN - now()) / MIN, src: d.src, began: it.start });
+    toast(`Started: ${tm.label}`);
+  },
   quick(d) { startCustom(Number(d.min)); },
   custom() {
     const m = Number(ui.custom.min.replace(',', '.'));
@@ -572,12 +593,24 @@ const ACTIONS = {
 function redrawSettings() { const y = $('#sheet').scrollTop; if (ui.sheet?.kind === 'settings') drawSheet(); $('#sheet').scrollTop = y; paintWake(); }
 function jumped() { T.fireDue(); redrawSettings(); }
 
+/** Ignore taps aimed at something that has just changed, and accidental double taps. */
+let lastTap = { key: '', at: 0 };
+function strayTap(b) {
+  const t = Date.now(), { act, id, key, kind, src } = b.dataset;
+  if (act === 'ok') return t - alarmShown < 700;
+  if (['tick', 'start', 'shift'].includes(act) && t - movedAt < 600) return true;
+  if (!['tick', 'item', 'start', 'shift'].includes(act)) return false;
+  const k = [act, id, kind, key, src].join();
+  const again = k === lastTap.key && t - lastTap.at < 450;
+  lastTap = { key: k, at: t };
+  return again;
+}
 document.addEventListener('click', e => {
   // Any tap can re-arm sound and the wake lock after a reload.
   if (S.settings().sound && !T.soundReady()) T.unlockSound().then(paint);
   if (S.settings().wake && !lock) syncWake();
   const b = e.target.closest('[data-act]');
-  if (!b || !ACTIONS[b.dataset.act]) return;
+  if (!b || !ACTIONS[b.dataset.act] || strayTap(b)) return;
   const finishing = b.matches('.current .done');
   ACTIONS[b.dataset.act](b.dataset);
   render();

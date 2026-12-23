@@ -4,7 +4,7 @@ import { MIN } from './logic.js';
 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
-export function startTimer({ label, minutes, maxMinutes = null, src = null }) {
+export function startTimer({ label, minutes, maxMinutes = null, src = null, began = null }) {
   const t = now();
   const timer = {
     id: uid(), label, src, startedAt: t, endAt: t + minutes * MIN,
@@ -13,7 +13,7 @@ export function startTimer({ label, minutes, maxMinutes = null, src = null }) {
     pausedAt: null,
   };
   progress().timers.push(timer);
-  if (src) progress().started[src] = t;
+  if (src) progress().started[src] = began ?? t; // when the cooking really began
   save();
   return timer;
 }
@@ -82,7 +82,7 @@ export function ackAlert(snoozeMinutes = 0) {
   const p = progress();
   const a = p.alerts.shift();
   save();
-  if (a && snoozeMinutes) startTimer({ label: a.label, minutes: snoozeMinutes, src: a.src });
+  if (a && snoozeMinutes) startTimer({ label: a.label, minutes: snoozeMinutes, src: a.src, began: a.src && p.started[a.src] });
 }
 
 // ---- Sound -------------------------------------------------------------------

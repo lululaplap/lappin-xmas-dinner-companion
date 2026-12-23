@@ -1,6 +1,6 @@
 // Cache everything on first load, then always serve from the cache.
 // Bump VERSION whenever any file changes, or phones keep the old copy.
-const VERSION = 'xmas-v5';
+const VERSION = 'xmas-v6';
 const FILES = ['./', 'app.js', 'logic.js', 'store.js', 'timers.js', 'styles.css', 'plan-data.json',
   'manifest.webmanifest', 'icon.svg', 'sprig.svg', 'fonts/brygada-1918.woff2', 'fonts/figtree.woff2', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 

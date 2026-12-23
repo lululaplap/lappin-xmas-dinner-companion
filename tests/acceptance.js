@@ -24,6 +24,7 @@ const ok = (name, cond, info = '') => { if (!cond) failed++; console.log(cond ? 
   const tab = (p, t) => p.click(`[data-tab=${t}]`);
   const act = (p, a, x = '') => p.locator(`[data-act="${a}"]${x}`).first().click();
   const shift = async (p, m) => { await act(p, 'shift-open'); await act(p, 'shift', `[data-min="${m}"]`); };
+  const ack = async q => { await q.waitForTimeout(750); await act(q, 'ok'); }; // stray taps are ignored at first
   const groups = [];
   const group = f => groups.push(f);
 
@@ -58,7 +59,7 @@ const ok = (name, cond, info = '') => { if (!cond) failed++; console.log(cond ? 
   ok('4 quiet before 15', await p.locator('#alarm').isHidden());
   await p.clock.runFor(11000); t = await text(p, '#alarm'); await shot(p, 'alarm');
   ok('4 check now at 15', /Check now\s+Sprouts roast\s+Must be done by 15:06/.test(t), t);
-  await act(p, 'ok'); ok('4 keeps counting', /Must be done 15:06/.test(await text(p, '#tray')));
+  await ack(p); ok('4 keeps counting', /Must be done 15:06/.test(await text(p, '#tray')));
   await p.clock.runFor(5 * 60000); t = await text(p, '#alarm');
   ok('4 final at 20', /Must be done\s+Sprouts roast/.test(t) && await p.locator('.timer').count() === 0, t);
   });
@@ -135,7 +136,7 @@ const ok = (name, cond, info = '') => { if (!cond) failed++; console.log(cond ? 
   await p.evaluate(() => { const k = 'xmas-companion-v1', s = JSON.parse(localStorage[k]); s.live.timers.forEach(x => { x.endAt -= 6e5; }); localStorage[k] = JSON.stringify(s); });
   await p.reload(); await p.waitForSelector('#alarm:visible'); t = await text(p, '#alarm');
   ok('missed alarms queue', /Missed: ended at 15:55/.test(t) && /1 more alarm/.test(t), t);
-  await act(p, 'ok'); await act(p, 'ok'); await tab(p, 'timers'); ok('queue clears', await p.locator('#alarm').isHidden());
+  await ack(p); await ack(p); await tab(p, 'timers'); ok('queue clears', await p.locator('#alarm').isHidden());
   await act(p, 'quick', '[data-min="5"]'); await act(p, 't-pause'); await p.clock.runFor(60000); await act(p, 't-pause'); await act(p, 't-add');
   ok('pause, resume, +1', /^(6:00|5:5\d)$/.test(await text(p, '#tray .digits')), await text(p, '#tray .digits'));
   });
@@ -177,6 +178,29 @@ const ok = (name, cond, info = '') => { if (!cond) failed++; console.log(cond ? 
   p = await open('2026-12-25T14:10'); ok('pie step', /Wash up while the pie bakes/.test(await text(p, '.current h1'))); await shot(p, 'pie');
   p = await open('2026-12-25T20:00'); ok('enjoy it', /Enjoy it/.test(await text(p)));
   p = await open('2026-12-25T18:50'); ok('approximate', /~18:45/.test(await text(p, '.current .time')));
+  });
+
+  // Kitchen mishaps
+  group(async () => {
+  const saved = q => q.evaluate(() => JSON.parse(localStorage['xmas-companion-v1']).live);
+  let p = await open('', { clock: '2026-12-25T10:00' }); await tab(p, 'timers');
+  await act(p, 'quick', '[data-min="5"]'); await p.waitForTimeout(500); await act(p, 'quick', '[data-min="5"]');
+  ok('mishap: sound-off notice on every tab', await p.locator('#mute').isVisible());
+  await p.clock.runFor(301000); await p.waitForTimeout(750); await p.locator('#alarm .ok').dblclick();
+  ok('mishap: double tap clears one alarm only', await p.locator('#alarm').isVisible());
+  p = await open('', { clock: '2026-12-25T14:50' }); await p.locator('.current .done').dblclick();
+  ok('mishap: double tap still ticks', Object.keys((await saved(p)).ticks).length === 1);
+  p = await open('', { clock: '2026-12-24T11:16' }); const before = await act(p, 'start').then(() => saved(p));
+  await p.clock.runFor(150 * 60000 + 1000); await p.waitForTimeout(750); await act(p, 'ok', '[data-min="5"]');
+  ok('mishap: snooze keeps the real start', (await saved(p)).started['24-1115:0'] === before.started['24-1115:0']);
+  });
+  group(async () => {
+  let p = await open('2026-12-25T17:05'), t = await text(p); await shot(p, 'forgot');
+  ok('mishap: forgotten beef timer', /Timer not started: Wellingtons: first probe/.test(t), t);
+  await act(p, 'start-late'); ok('mishap: late start is due 17:30', /Ends 17:30/.test(await text(p, '#tray')), await text(p, '#tray'));
+  await p.waitForTimeout(500); await shift(p, 15); t = await text(p, '.banner.alert');
+  ok('mishap: late, but beef keeps cooking', /still probe them at 17:30/.test(t), t);
+  p = await open('2026-12-25T17:40'); ok('mishap: overdue beef', /This was due at 17:30. Check it now/.test(await text(p)));
   });
 
   // Layout: no sideways scroll, and tap targets at least 48px, at every text size
