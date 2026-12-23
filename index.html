@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark" data-size="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas Cook Companion</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17362a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cook">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/brygada-1918.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="top">
+  <div class="when"><div id="clock">--:--</div><div id="daylabel"></div></div>
+  <button id="wake" class="hbtn" data-act="wake"></button>
+  <button class="hbtn" data-act="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 4.5v5M8 14.5v5"/></svg><span>Settings</span></button>
+  <button id="simbadge" data-act="settings" hidden></button>
+</header>
+<main id="main"><p class="pad">Loading the plan…</p></main>
+<div id="toast" role="status" hidden></div>
+<footer id="foot">
+  <div id="tray" aria-label="Running timers"></div>
+  <nav id="tabs"></nav>
+</footer>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+  <div class="sheet-top"><h2 id="sheet-title" tabindex="-1"></h2><button class="btn" data-act="close-sheet">Close</button></div>
+  <div id="sheet-body"></div>
+</div>
+<div id="alarm" role="alertdialog" aria-modal="true" aria-labelledby="alarm-label" hidden></div>
+<noscript>This app needs JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

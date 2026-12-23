@@ -1,0 +1,1296 @@
+{
+  "meta": {
+    "title": "Christmas Eve and Christmas Day plan",
+    "timezone": "Europe/London",
+    "generated": "2026-12-23",
+    "guests": 7,
+    "notes": [
+      "One cook in the kitchen at a time. The kitchen is needed for the pie 12:30 to 14:30 on the 25th.",
+      "Times on the 25th are anchored to sitting down to the starter at 17:00.",
+      "Fan oven; 4-ring electric hob (slow to heat and cool); microwave."
+    ]
+  },
+  "openItems": [
+    {
+      "id": "endive",
+      "text": "Endive and radicchio not available at Zucchini. Plan: phone Roots Fruits & Flowers (0141 334 3530) or try Waitrose Byres Road on the 24th after Wilson's. Fallback: canapé creams on Sheridans crackers (rye & linseed for trout, brown-bread for fish-free), topped at 16:00; sprout salad without leaves."
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-12-24",
+      "label": "Christmas Eve, prep day"
+    },
+    {
+      "date": "2026-12-25",
+      "label": "Christmas Day"
+    }
+  ],
+  "steps": [
+    {
+      "id": "24-0930",
+      "day": "2026-12-24",
+      "time": "09:30",
+      "title": "Collect fish (Wilson's), then veg",
+      "detail": "Collect the fish from Wilson's in Hyndland (collection window 8 to 11am), then the pre-ordered veg from Zucchini, unless they've delivered it",
+      "fixed": true,
+      "constraint": "Wilson's collection window is 08:00 to 11:00",
+      "rings": [],
+      "oven": {
+        "state": "off"
+      },
+      "timers": [],
+      "recipes": []
+    },
+    {
+      "id": "24-1030",
+      "early": true,
+      "ready": [{"step": "24-0930"}],
+      "day": "2026-12-24",
+      "time": "10:30",
+      "title": "Fridge, wine, roast the wings for stock",
+      "detail": "Put everything in the fridge. Store the oysters cupped side down under a damp cloth. On the balcony, stand the Fronsac, Mâcon and Faugères upright. Heat the oven to 200°C fan and put the chicken wings in to roast for the stock (recipe above). Add the veg to the tin after 25 minutes",
+      "rings": [],
+      "oven": {
+        "state": "on",
+        "tempC": 200,
+        "mode": "fan",
+        "contents": [
+          "chicken wings for stock"
+        ]
+      },
+      "timers": [
+        {
+          "label": "Wings: brush with tomato purée, add veg",
+          "minutes": 25
+        },
+        {
+          "label": "Wings roasted",
+          "minutes": 45
+        }
+      ],
+      "recipes": [
+        "stock",
+        "oysters"
+      ]
+    },
+    {
+      "id": "24-1045",
+      "early": true,
+      "ready": [{"step": "24-1030"}],
+      "day": "2026-12-24",
+      "time": "10:45",
+      "title": "Start cabbage, jus base and prunes",
+      "detail": "Start the red cabbage and leave it to braise. Start the jus: soften the shallots and reduce the wine and port. Simmer the prunes in tea and Armagnac, then leave them to cool in the liquid",
+      "rings": [
+        "red cabbage",
+        "jus (wine and port reducing)",
+        "prunes in tea"
+      ],
+      "oven": {
+        "state": "on",
+        "tempC": 200,
+        "mode": "fan",
+        "contents": [
+          "chicken wings for stock"
+        ]
+      },
+      "timers": [
+        {
+          "label": "Prunes simmer",
+          "minutes": 10
+        },
+        {
+          "label": "Cabbage braise check",
+          "minutes": 60,
+          "maxMinutes": 90
+        }
+      ],
+      "recipes": [
+        "red-cabbage",
+        "jus",
+        "devils"
+      ]
+    },
+    {
+      "id": "24-1115",
+      "wait": "The wings need 45 minutes in the oven",
+      "ready": [{"step": "24-1030", "minutes": 45, "timer": 1}, {"step": "24-1045"}],
+      "day": "2026-12-24",
+      "time": "11:15",
+      "title": "Stock on, duxelles, crisp ham and almonds",
+      "detail": "Tip the roasted wings and veg into your largest pan, cover with water and leave at a bare simmer on a back ring for 2½ hours, until about 1:45. Once the wine and port for the jus have reduced, lift that pan off its ring. Make the duxelles on the freed ring and spread it on a tray to cool. Put the roasting tin to soak. While the oven is still hot, crisp 6 slices of prosciutto for the sprouts and toast the spiced almonds for the prunes (see the recipes), then turn the oven off. Rings in use: cabbage, stock, duxelles",
+      "rings": [
+        "red cabbage",
+        "stock (bare simmer)",
+        "duxelles"
+      ],
+      "oven": {
+        "state": "on",
+        "tempC": 200,
+        "mode": "fan",
+        "contents": [
+          "prosciutto for sprouts",
+          "spiced almonds"
+        ],
+        "note": "Turn off when the ham and almonds are done"
+      },
+      "timers": [
+        {
+          "label": "Stock simmer (strain at 13:45)",
+          "minutes": 150
+        },
+        {
+          "label": "Duxelles until dry",
+          "minutes": 20
+        },
+        {
+          "label": "Prosciutto crisp",
+          "minutes": 9,
+          "maxMinutes": 10
+        },
+        {
+          "label": "Almonds toast",
+          "minutes": 7,
+          "maxMinutes": 8
+        }
+      ],
+      "recipes": [
+        "stock",
+        "wellington",
+        "sprout-salad",
+        "devils"
+      ]
+    },
+    {
+      "id": "24-1145",
+      "early": true,
+      "ready": [{"step": "24-1115"}],
+      "day": "2026-12-24",
+      "time": "11:45",
+      "title": "Sear the beef",
+      "detail": "Sear the beef on the largest ring, preheating the pan for 5 minutes first. Brush with mustard and leave to cool completely. Rings in use: cabbage, stock, beef",
+      "rings": [
+        "red cabbage",
+        "stock (bare simmer)",
+        "beef pan (largest ring)"
+      ],
+      "oven": {
+        "state": "off"
+      },
+      "timers": [
+        {
+          "label": "Preheat beef pan",
+          "minutes": 5
+        }
+      ],
+      "recipes": [
+        "wellington"
+      ]
+    },
+    {
+      "id": "24-1215",
+      "wait": "The cabbage needs up to 1½ hours to braise",
+      "ready": [{"step": "24-1045", "minutes": 90, "timer": 1}],
+      "day": "2026-12-24",
+      "time": "12:15",
+      "title": "Finish cabbage, wash up",
+      "detail": "Finish the red cabbage, then cool and chill it. Check the stock is still at a bare simmer. Wash the food processor, roasting tin, beef pan and duxelles pan before lunch, as you need the processor again at 2:45",
+      "rings": [
+        "red cabbage (lid off, reducing)",
+        "stock (bare simmer)"
+      ],
+      "oven": {
+        "state": "off"
+      },
+      "timers": [
+        {
+          "label": "Cabbage lid off to reduce",
+          "minutes": 15
+        }
+      ],
+      "recipes": [
+        "red-cabbage"
+      ]
+    },
+    {
+      "id": "24-1245",
+      "day": "2026-12-24",
+      "time": "12:45",
+      "title": "Lunch",
+      "detail": "Lunch",
+      "rings": [
+        "stock (bare simmer)"
+      ],
+      "oven": {
+        "state": "off"
+      },
+      "timers": [],
+      "recipes": [],
+      "isBreak": true
+    },
+    {
+      "id": "24-1330",
+      "wait": "The beef must be completely cold",
+      "ready": [{"step": "24-1145", "minutes": 105}],
+      "day": "2026-12-24",
+      "time": "13:30",
+      "title": "Roll fillets in ham and duxelles",
+      "detail": "Roll each fillet in ham and duxelles in cling film. Chill for 30 minutes",
+      "rings": [
+        "stock (bare simmer)"
+      ],
+      "oven": {
+        "state": "off"
+      },
+      "timers": [
+        {
+          "label": "Chill rolled fillets",
+          "minutes": 30
+        }
+      ],
+      "recipes": [
+        "wellington"
+      ]
+    },
+    {
+      "id": "24-1345",
+      "wait": "The stock needs its full 2½ hours",
+      "ready": [{"step": "24-1115", "minutes": 150, "timer": 0}],
+      "day": "2026-12-24",
+      "time": "13:45",
+      "title": "Strain stock into jus, reduce",
+      "detail": "Strain the stock into the jus base and simmer to reduce by about half, skimming as it goes. Leave it ticking over while you carry on",
+      "rings": [
+        "jus (reducing)"
+      ],
+      "oven": {
+        "state": "off"
+      },
+      "timers": [],
+      "recipes": [
+        "stock",
+        "jus"
+      ]
+    },
+    {
+      "id": "24-1400",
+      "early": true,
+      "day": "2026-12-24",
+      "time": "14:00",
+      "title": "Mignonette, horseradish cream, sprout dressing",
+      "detail": "Make the mignonette, horseradish cream and sprout dressing. Wash up while the beef chills, including the stockpot and sieve, so the worktop is clear for the pastry",
+      "rings": [
+        "jus (reducing)"
+      ],
+      "oven": {
+        "state": "off"
+      },
+      "timers": [],
+      "recipes": [
+        "oysters",
+        "horseradish-cream",
+        "sprout-salad"
+      ]
+    },
+    {
+      "id": "24-1415",
+      "wait": "The rolled beef needs 30 minutes in the fridge",
+      "ready": [{"step": "24-1330", "minutes": 45, "timer": 0}],
+      "day": "2026-12-24",
+      "time": "14:15",
+      "title": "Wrap the Wellingtons in pastry",
+      "detail": "Wrap both Wellingtons in pastry, egg wash, score and chill until Christmas Day",
+      "rings": [
+        "jus (reducing)"
+      ],
+      "oven": {
+        "state": "off"
+      },
+      "timers": [],
+      "recipes": [
+        "wellington"
+      ]
+    },
+    {
+      "id": "24-1445",
+      "early": "Needs a clean worktop and food processor",
+      "ready": [{"step": "24-1215"}],
+      "day": "2026-12-24",
+      "time": "14:45",
+      "title": "Trout cream, fish-free base, beetroot",
+      "detail": "Wipe down the worktop and wash the rolling pin and pastry brush. Make the smoked trout cream, setting aside 3 tbsp of the base before the trout goes in. Dice and drain the beetroot. Chill everything",
+      "rings": [
+        "jus (reducing)"
+      ],
+      "oven": {
+        "state": "off"
+      },
+      "timers": [],
+      "recipes": [
+        "trout-endive",
+        "fishfree-endive"
+      ]
+    },
+    {
+      "id": "24-1500",
+      "wait": "The jus needs time to reduce by half",
+      "ready": [{"step": "24-1345", "minutes": 75}],
+      "day": "2026-12-24",
+      "time": "15:00",
+      "title": "Finish the jus (no butter)",
+      "detail": "Finish the jus (without the butter) once it lightly coats a spoon. Cool and chill",
+      "rings": [],
+      "oven": {
+        "state": "off"
+      },
+      "timers": [],
+      "recipes": [
+        "jus"
+      ]
+    },
+    {
+      "id": "24-1515",
+      "early": true,
+      "day": "2026-12-24",
+      "time": "15:15",
+      "title": "Open scallops, make trim sauce base",
+      "detail": "Open and clean the scallops. Make the trim sauce base, strain and chill. Bag the shells and guts and take them straight out to the outside bin, so the kitchen doesn't smell of fish",
+      "rings": [
+        "scallop sauce"
+      ],
+      "oven": {
+        "state": "off"
+      },
+      "timers": [
+        {
+          "label": "Sauce simmer after adding water",
+          "minutes": 10
+        }
+      ],
+      "recipes": [
+        "scallop-prep",
+        "scallop-sauce"
+      ]
+    },
+    {
+      "id": "24-1615",
+      "day": "2026-12-24",
+      "time": "16:15",
+      "title": "Wash up, break",
+      "detail": "Wash the scallop pans, sieve and food processor, then take a break",
+      "rings": [],
+      "oven": {
+        "state": "off"
+      },
+      "timers": [],
+      "recipes": [],
+      "isBreak": true
+    },
+    {
+      "id": "24-1630",
+      "early": true,
+      "ready": [{"step": "24-1115"}],
+      "day": "2026-12-24",
+      "time": "16:30",
+      "title": "Stuff and wrap prunes, pea purée",
+      "detail": "Drain and dry the prunes, stuff each with a spiced almond and wrap in ham. Make the pea purée and cool it quickly. Wash the blender while it cools",
+      "rings": [
+        "peas"
+      ],
+      "oven": {
+        "state": "off"
+      },
+      "timers": [
+        {
+          "label": "Peas simmer",
+          "minutes": 3
+        }
+      ],
+      "recipes": [
+        "devils",
+        "pea-puree"
+      ]
+    },
+    {
+      "id": "24-1700",
+      "early": true,
+      "day": "2026-12-24",
+      "time": "17:00",
+      "title": "Crispy shallots (double batch, two lots)",
+      "detail": "Fry a double batch of crispy shallots, in two lots. Once the oil is cool, strain it into a jar to keep for searing, and wash the pan",
+      "rings": [
+        "shallots in oil"
+      ],
+      "oven": {
+        "state": "off"
+      },
+      "timers": [
+        {
+          "label": "Shallots batch 1",
+          "minutes": 10,
+          "maxMinutes": 12
+        },
+        {
+          "label": "Shallots batch 2",
+          "minutes": 10,
+          "maxMinutes": 12
+        }
+      ],
+      "recipes": [
+        "crispy-shallots"
+      ]
+    },
+    {
+      "id": "24-1730",
+      "early": true,
+      "day": "2026-12-24",
+      "time": "17:30",
+      "title": "Prep sprouts, par-cook carrots and parsnips",
+      "detail": "Trim, halve, wash and dry the sprouts, then chill them on a tray lined with a tea towel. Peel and cut the carrots and parsnips, par-cook them, then cool and chill",
+      "rings": [
+        "carrots and parsnips"
+      ],
+      "oven": {
+        "state": "off"
+      },
+      "timers": [
+        {
+          "label": "Carrots and parsnips par-cook",
+          "minutes": 15,
+          "maxMinutes": 20
+        }
+      ],
+      "recipes": [
+        "sprout-salad",
+        "carrots"
+      ]
+    },
+    {
+      "id": "24-1815",
+      "early": true,
+      "ready": [{"step": "24-1730"}],
+      "day": "2026-12-24",
+      "time": "18:15",
+      "title": "Endive leaves, pie kit, final clean",
+      "detail": "Separate the endive leaves and wrap them in damp kitchen paper. Set the pie ingredients aside together. Do the last wash-up, wipe down and take the bins out, so Christmas Day starts with an empty sink and bins. Check the prep list below",
+      "rings": [],
+      "oven": {
+        "state": "off"
+      },
+      "timers": [],
+      "recipes": [
+        "trout-endive",
+        "pecan-pie"
+      ],
+      "endTime": "18:30"
+    },
+    {
+      "id": "25-0930",
+      "day": "2026-12-25",
+      "time": "09:30",
+      "title": "Breakfast for 4",
+      "detail": "9:30 to 11:00: breakfast for 4. Warm the croissants in the oven and scramble the eggs (see Christmas breakfast), about 15 minutes on one ring. Eat, then wash up and clear the kitchen by 11. The rest of the morning is free. Everything else was prepped on 24 December",
+      "rings": [
+        "scrambled eggs"
+      ],
+      "oven": {
+        "state": "on",
+        "tempC": 160,
+        "mode": "fan",
+        "contents": [
+          "croissants"
+        ]
+      },
+      "timers": [
+        {
+          "label": "Croissants warm",
+          "minutes": 5
+        },
+        {
+          "label": "Eggs, lift off while slightly wet",
+          "minutes": 6
+        }
+      ],
+      "recipes": [
+        "breakfast"
+      ],
+      "endTime": "11:00"
+    },
+    {
+      "id": "25-1230",
+      "day": "2026-12-25",
+      "time": "12:30",
+      "title": "Pie case, sprouts out, wine moves",
+      "detail": "Take the sprouts out of the fridge and spread them on a tray lined with a tea towel to dry. Check the balcony temperature. The Champagne and whites can stay outside if it's below about 8°C; otherwise move them into the fridge. Bring all the reds and the Maury indoors to a cool room, away from the oven, so they warm to serving temperature by the evening. Pie: line the metal pie tin with the ready-rolled pastry, crimp the edge and freeze it for 30 minutes. Heat the oven to 180°C fan with a baking sheet on the middle shelf. Brown the butter, reduce it with the maple syrup, whisk in the honey and leave it to cool",
+      "fixed": true,
+      "constraint": "The kitchen is needed for the pie 12:30 to 14:30",
+      "rings": [
+        "brown butter and maple syrup"
+      ],
+      "oven": {
+        "state": "on",
+        "tempC": 180,
+        "mode": "fan",
+        "contents": [
+          "baking sheet preheating"
+        ]
+      },
+      "timers": [
+        {
+          "label": "Pastry case in freezer",
+          "minutes": 30
+        },
+        {
+          "label": "Syrup cool",
+          "minutes": 10
+        }
+      ],
+      "recipes": [
+        "pecan-pie",
+        "sprout-salad"
+      ]
+    },
+    {
+      "id": "25-1300",
+      "day": "2026-12-25",
+      "time": "13:00",
+      "title": "Fill and bake the pie",
+      "detail": "Whisk the sugar, eggs, vanilla and salt, then whisk in the cooled syrup. Scatter the pecans in the frozen case, pour over the filling and bake for 10 minutes at 180°C fan. Then turn the oven down to 160°C fan and bake for 35 to 45 minutes more",
+      "fixed": true,
+      "rings": [],
+      "oven": {
+        "state": "on",
+        "tempC": 180,
+        "mode": "fan",
+        "contents": [
+          "pecan pie"
+        ],
+        "note": "Turn down to 160°C fan after 10 minutes"
+      },
+      "timers": [
+        {
+          "label": "Pie at 180°C, then turn down to 160°C",
+          "minutes": 10
+        },
+        {
+          "label": "Pie at 160°C (check from 35)",
+          "minutes": 35,
+          "maxMinutes": 45
+        }
+      ],
+      "recipes": [
+        "pecan-pie"
+      ]
+    },
+    {
+      "id": "25-1330",
+      "day": "2026-12-25",
+      "time": "13:30",
+      "title": "Wash up while the pie bakes",
+      "detail": "Wash up while the pie bakes. Check it from 1:45: it's done when the centre has puffed and turned golden brown",
+      "fixed": true,
+      "rings": [],
+      "oven": {
+        "state": "on",
+        "tempC": 160,
+        "mode": "fan",
+        "contents": [
+          "pecan pie"
+        ]
+      },
+      "timers": [],
+      "recipes": [
+        "pecan-pie"
+      ]
+    },
+    {
+      "id": "25-1420",
+      "day": "2026-12-25",
+      "time": "14:20",
+      "title": "Pie out, clear the kitchen",
+      "detail": "Take the pie out, wash up and clear the kitchen. Leave the pie to cool somewhere out of the way, such as a sideboard",
+      "fixed": true,
+      "rings": [],
+      "oven": {
+        "state": "off"
+      },
+      "timers": [],
+      "recipes": [
+        "pecan-pie"
+      ]
+    },
+    {
+      "id": "25-1430",
+      "early": "Only once the pie is out",
+      "ready": [{"step": "25-1420"}],
+      "day": "2026-12-25",
+      "time": "14:30",
+      "title": "Oven to max with a sheet in",
+      "detail": "Heat the oven as hot as it goes (220 to 230°C fan) with a large baking sheet inside. Clear a fridge shelf if needed and check everything from the 24th is ready. Make sure the sink and draining rack are empty before you start",
+      "rings": [],
+      "oven": {
+        "state": "on",
+        "tempC": 225,
+        "mode": "fan",
+        "contents": [
+          "large baking sheet preheating"
+        ],
+        "note": "As hot as it goes, 220 to 230°C fan"
+      },
+      "timers": [],
+      "recipes": []
+    },
+    {
+      "id": "25-1445",
+      "early": "Potatoes can go on now. Sprouts wait until the oven is fully hot",
+      "ready": [{"step": "25-1430"}],
+      "day": "2026-12-25",
+      "time": "14:45",
+      "title": "Boil potatoes, roast sprouts",
+      "detail": "Boil the potatoes. Roast the sprouts on the hot sheet for 15 to 20 minutes until charred (see the recipe), then leave them on the tray at room temperature. Wine: check the reds brought in at 12:30 are warming up, ideally to about 15°C, away from the oven",
+      "rings": [
+        "potatoes"
+      ],
+      "oven": {
+        "state": "on",
+        "tempC": 225,
+        "mode": "fan",
+        "contents": [
+          "sprouts"
+        ]
+      },
+      "timers": [
+        {
+          "label": "Potatoes simmer",
+          "minutes": 30,
+          "maxMinutes": 40
+        },
+        {
+          "label": "Sprouts roast",
+          "minutes": 15,
+          "maxMinutes": 20
+        }
+      ],
+      "recipes": [
+        "pommes-puree",
+        "sprout-salad"
+      ]
+    },
+    {
+      "id": "25-1530",
+      "early": "The purée reheats at 17:45, so it can be made now",
+      "ready": [{"step": "25-1445"}],
+      "day": "2026-12-25",
+      "time": "15:30",
+      "title": "Pommes purée, shred salad leaves",
+      "detail": "Make the pommes purée, press parchment on top, and set aside. Wash the ricer and potato pan straight away, before the starch sets hard. Shred the endive and radicchio, toss with a squeeze of lemon and chill in a bag. Take the sprout dressing out of the fridge",
+      "rings": [
+        "pommes purée (briefly)"
+      ],
+      "oven": {
+        "state": "on",
+        "tempC": 225,
+        "mode": "fan",
+        "contents": [],
+        "note": "Empty; can be turned off until 15:50"
+      },
+      "timers": [],
+      "recipes": [
+        "pommes-puree",
+        "sprout-salad"
+      ]
+    },
+    {
+      "id": "25-1545",
+      "wait": "The Wellingtons and oysters stay cold until 15:45",
+      "day": "2026-12-25",
+      "time": "15:45",
+      "title": "Wellingtons and prunes out, start oysters",
+      "detail": "Take the Wellingtons and prunes out of the fridge. Set up the oyster platter, fill the ice and start shucking, since 10 oysters take a good 10 minutes",
+      "rings": [],
+      "oven": {
+        "state": "on",
+        "tempC": 225,
+        "mode": "fan",
+        "contents": [],
+        "note": "Empty; drops to 200°C at 15:50"
+      },
+      "timers": [
+        {
+          "label": "Wellingtons out of fridge (1 hour before baking)",
+          "minutes": 60
+        }
+      ],
+      "recipes": [
+        "oysters",
+        "wellington"
+      ]
+    },
+    {
+      "id": "25-1550",
+      "early": "Fine as soon as the sprouts are out",
+      "ready": [{"step": "25-1445"}],
+      "day": "2026-12-25",
+      "time": "15:50",
+      "title": "Oven to 200°C with a clean sheet",
+      "detail": "Turn the oven to 200°C fan, with a clean baking sheet inside for the Wellingtons",
+      "rings": [],
+      "oven": {
+        "state": "on",
+        "tempC": 200,
+        "mode": "fan",
+        "contents": [
+          "clean baking sheet preheating"
+        ]
+      },
+      "timers": [],
+      "recipes": [
+        "wellington"
+      ]
+    },
+    {
+      "id": "25-1600",
+      "wait": "Oysters and endive are best finished just before serving",
+      "day": "2026-12-25",
+      "time": "16:00",
+      "title": "Shuck, top endive, finish prunes, decant Fronsac",
+      "detail": "Shuck the oysters, quenelle and top the endive, and finish the devils on horseback with sherry vinegar and lemon zest. Wine: decant the Fronsac, leaving the sediment in the bottle",
+      "rings": [],
+      "oven": {
+        "state": "on",
+        "tempC": 200,
+        "mode": "fan",
+        "contents": [
+          "baking sheet preheating"
+        ]
+      },
+      "timers": [],
+      "recipes": [
+        "oysters",
+        "trout-endive",
+        "fishfree-endive",
+        "devils"
+      ]
+    },
+    {
+      "id": "25-1615",
+      "wait": "Canapés are served at a set time",
+      "day": "2026-12-25",
+      "time": "16:15",
+      "title": "Serve canapés",
+      "detail": "Serve the canapés. Wine: open the Champagne straight from the balcony or fridge, about 90ml each",
+      "rings": [],
+      "oven": {
+        "state": "on",
+        "tempC": 200,
+        "mode": "fan",
+        "contents": [
+          "baking sheet preheating"
+        ]
+      },
+      "timers": [],
+      "recipes": [],
+      "milestone": "Canapés served"
+    },
+    {
+      "id": "25-1630",
+      "early": "Wash up now, but leave decanting until 16:30",
+      "ready": [{"step": "25-1615"}],
+      "day": "2026-12-25",
+      "time": "16:30",
+      "title": "Decant Mâcon and Kékfrankos, wash up",
+      "detail": "Wine: bring the Mâcon in from the balcony or fridge and decant it so it warms to about 12°C by the starter. While guests have the canapés, wash the oyster knife, bowls and boards so the sink is clear before the starter. Also decant the Bott Frigyes Kékfrankos now, leaving the sediment (it is unfiltered).",
+      "rings": [],
+      "oven": {
+        "state": "on",
+        "tempC": 200,
+        "mode": "fan",
+        "contents": [
+          "baking sheet preheating"
+        ]
+      },
+      "timers": [],
+      "recipes": []
+    },
+    {
+      "id": "25-1645",
+      "wait": "Scallops stay cold until just before cooking",
+      "day": "2026-12-25",
+      "time": "16:45",
+      "title": "Scallops and burrata out of the fridge",
+      "detail": "Take the scallops and burrata out of the fridge",
+      "rings": [],
+      "oven": {
+        "state": "on",
+        "tempC": 200,
+        "mode": "fan",
+        "contents": [
+          "baking sheet preheating"
+        ]
+      },
+      "timers": [],
+      "recipes": [
+        "scallop-sear",
+        "burrata"
+      ]
+    },
+    {
+      "id": "25-1650",
+      "wait": "Timed to the starter",
+      "day": "2026-12-25",
+      "time": "16:50",
+      "title": "Egg wash, warm purée, sauce base, scallop pan",
+      "detail": "Give the Wellingtons a final egg wash, ready to go in the oven. Warm the pea purée in the microwave in a covered bowl, about 2 minutes, stirring halfway. Warm the scallop sauce base on one ring and preheat the scallop pan on the largest ring. Warm the starter plates in a sink of hot water. Rings in use: sauce, scallop pan",
+      "rings": [
+        "scallop sauce",
+        "scallop pan (largest ring)"
+      ],
+      "oven": {
+        "state": "on",
+        "tempC": 200,
+        "mode": "fan",
+        "contents": [
+          "baking sheet preheating"
+        ]
+      },
+      "timers": [
+        {
+          "label": "Pea purée in microwave, stir halfway",
+          "minutes": 2
+        }
+      ],
+      "recipes": [
+        "wellington",
+        "pea-puree",
+        "scallop-sauce",
+        "scallop-sear"
+      ]
+    },
+    {
+      "id": "25-1655",
+      "wait": "Scallops are cooked just before serving",
+      "day": "2026-12-25",
+      "time": "16:55",
+      "title": "Sear scallops, finish sauce",
+      "detail": "Sear the scallops in two batches and finish the sauce with butter and lemon",
+      "rings": [
+        "scallop sauce",
+        "scallop pan (largest ring)"
+      ],
+      "oven": {
+        "state": "on",
+        "tempC": 200,
+        "mode": "fan",
+        "contents": [
+          "baking sheet preheating"
+        ]
+      },
+      "timers": [
+        {
+          "label": "Scallops batch 1, first side",
+          "minutes": 1.5
+        },
+        {
+          "label": "Scallops batch 2, first side",
+          "minutes": 1.5
+        }
+      ],
+      "recipes": [
+        "scallop-sear",
+        "scallop-sauce"
+      ]
+    },
+    {
+      "id": "25-1700",
+      "wait": "The starter is served at a set time",
+      "day": "2026-12-25",
+      "time": "17:00",
+      "title": "Wellingtons in, serve the starter, sit down",
+      "detail": "Put the Wellingtons in the oven and set a timer for 30 minutes. Plate the burrata first, then the scallops, and serve the starter. Sit down for 10 to 15 minutes with your starter and a glass: nothing needs you until 5:15. Take the Lincolnshire Poacher and Rollright out of the fridge. Wine: pour the Mâcon (Ye-Yé for anyone avoiding Chardonnay, Tue-Boeuf with the burrata)",
+      "rings": [],
+      "oven": {
+        "state": "on",
+        "tempC": 200,
+        "mode": "fan",
+        "contents": [
+          "Wellingtons"
+        ]
+      },
+      "timers": [
+        {
+          "label": "Wellingtons: first probe",
+          "minutes": 30
+        },
+        {
+          "label": "Sit down (nothing needs you)",
+          "minutes": 15
+        }
+      ],
+      "recipes": [
+        "wellington",
+        "burrata",
+        "scallop-sear",
+        "cheese"
+      ],
+      "milestone": "Starter served",
+      "anchor": true
+    },
+    {
+      "id": "25-1715",
+      "wait": "Timed to the main",
+      "day": "2026-12-25",
+      "time": "17:15",
+      "title": "Jus on a low heat",
+      "detail": "Put the jus on a low heat. Rings in use: jus",
+      "rings": [
+        "jus (low)"
+      ],
+      "oven": {
+        "state": "on",
+        "tempC": 200,
+        "mode": "fan",
+        "contents": [
+          "Wellingtons"
+        ]
+      },
+      "timers": [],
+      "recipes": [
+        "jus"
+      ]
+    },
+    {
+      "id": "25-1730",
+      "wait": "The Wellingtons need their time in the oven",
+      "day": "2026-12-25",
+      "time": "17:30",
+      "title": "Probe beef, rest, carrots in, warm plates",
+      "detail": "Probe the Wellingtons. Take them out at 48 to 50°C (usually 30 to 40 minutes) and rest on a rack. Ask a helper to clear the starter plates and soak the scallop pan. As soon as they're out, put the par-cooked carrots and parsnips in the hot oven in a roasting tin with the butter and a splash of water for 15 minutes. Warm the dinner plates in a sink of hot water, not in the 200°C oven. Rings in use: jus",
+      "rings": [
+        "jus (low)"
+      ],
+      "oven": {
+        "state": "on",
+        "tempC": 200,
+        "mode": "fan",
+        "contents": [
+          "carrots and parsnips"
+        ],
+        "note": "Wellingtons out at 48 to 50°C core"
+      },
+      "timers": [
+        {
+          "label": "Wellingtons rest",
+          "minutes": 15,
+          "maxMinutes": 20
+        },
+        {
+          "label": "Carrots and parsnips in oven",
+          "minutes": 15
+        }
+      ],
+      "recipes": [
+        "wellington",
+        "carrots"
+      ],
+      "probeTargetC": [
+        48,
+        50
+      ]
+    },
+    {
+      "id": "25-1745",
+      "wait": "Timed to the main",
+      "day": "2026-12-25",
+      "time": "17:45",
+      "title": "Microwave purée and cabbage, glaze carrots, sprouts in",
+      "detail": "Microwave the pommes purée in a covered bowl for about 5 minutes, stirring halfway, then beat in a splash of hot milk. Microwave the red cabbage, covered, for about 4 minutes. Meanwhile take the carrots and parsnips out of the oven and toss them with the honey, and put the sprouts in on their tray for 6 to 8 minutes to warm through",
+      "rings": [
+        "jus (low)"
+      ],
+      "oven": {
+        "state": "on",
+        "tempC": 200,
+        "mode": "fan",
+        "contents": [
+          "sprouts warming"
+        ]
+      },
+      "timers": [
+        {
+          "label": "Pommes purée in microwave, stir halfway",
+          "minutes": 5
+        },
+        {
+          "label": "Red cabbage in microwave",
+          "minutes": 4
+        },
+        {
+          "label": "Sprouts warming",
+          "minutes": 6,
+          "maxMinutes": 8
+        }
+      ],
+      "recipes": [
+        "pommes-puree",
+        "red-cabbage",
+        "carrots",
+        "sprout-salad"
+      ]
+    },
+    {
+      "id": "25-1755",
+      "wait": "Timed to the main",
+      "day": "2026-12-25",
+      "time": "17:55",
+      "title": "Dress sprouts, butter the jus, carve",
+      "detail": "Toss the hot sprouts with the endive, radicchio and dressing, then top with the crispy ham and shallots. Whisk the butter into the jus and pour into a warm jug. Put the horseradish cream on the table. Carve the Wellingtons. Wine: open the Puits de Chaux for lighter-red drinkers",
+      "rings": [
+        "jus (finishing)"
+      ],
+      "oven": {
+        "state": "off"
+      },
+      "timers": [],
+      "recipes": [
+        "sprout-salad",
+        "jus",
+        "horseradish-cream",
+        "wellington"
+      ]
+    },
+    {
+      "id": "25-1805",
+      "wait": "The beef needs its full rest",
+      "day": "2026-12-25",
+      "time": "18:05",
+      "title": "Serve the main",
+      "detail": "Serve the main. Turn the oven down to 140°C fan for the pie. Take the Cashel Blue out of the fridge. Wine: pour the Bott Frigyes Kékfrankos (15 to 16°C) first, then move on to the Fronsac (16 to 17°C). Open the Faugères only if the reds run low",
+      "rings": [],
+      "oven": {
+        "state": "on",
+        "tempC": 140,
+        "mode": "fan",
+        "contents": [],
+        "note": "Ready for warming the pie"
+      },
+      "timers": [],
+      "recipes": [
+        "cheese"
+      ],
+      "milestone": "Main served"
+    },
+    {
+      "id": "25-1845",
+      "wait": "Starts after the main is cleared",
+      "day": "2026-12-25",
+      "time": "18:45",
+      "title": "Pudding, then cheese",
+      "detail": "Helpers clear the main and take over the washing-up for the rest of the evening. Warm the pecan pie for 10 to 15 minutes at 140°C fan and serve with the ice cream, taken out of the freezer 10 minutes before so it softens. Wine: open the Mas Amiel Maury at 12 to 14°C, about 70ml each in total. Then serve the cheese board with the Neal's Yard crackers, chutney, quince paste, pear and celery. Wine: finish the reds with the Lincolnshire Poacher and Rollright, and the rest of the Maury with the Cashel Blue",
+      "rings": [],
+      "oven": {
+        "state": "on",
+        "tempC": 140,
+        "mode": "fan",
+        "contents": [
+          "pecan pie warming"
+        ]
+      },
+      "timers": [
+        {
+          "label": "Ice cream out of freezer",
+          "minutes": 10
+        },
+        {
+          "label": "Pie warming",
+          "minutes": 10,
+          "maxMinutes": 15
+        }
+      ],
+      "recipes": [
+        "pecan-pie",
+        "cheese"
+      ],
+      "approximate": true,
+      "note": "Time is approximate: starts after the main is cleared"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "breakfast",
+      "title": "Scrambled eggs with smoked trout and croissants (serves 4)",
+      "markdown": "- 10 large eggs\n- 30g butter, plus butter for the croissants\n- 1 tbsp crème fraîche (from the tubs for the canapés)\n- 200g cold-smoked trout slices\n- Chopped chives, lemon wedges and black pepper\n- 8 all-butter croissants\n1. Heat the oven to 160°C fan and warm the croissants for about 5 minutes. Take the trout out of the fridge so it isn't fridge-cold.\n1. Beat the eggs with a pinch of salt. Melt the butter in a large non-stick pan on a medium-low ring, add the eggs and stir slowly with a spatula for 5 to 6 minutes until softly set. Electric rings keep heating, so lift the pan off while the eggs still look slightly wet.\n1. Stir in the crème fraîche, pepper and chives. Serve with the trout, lemon wedges and warm croissants."
+    },
+    {
+      "id": "oysters",
+      "title": "Oysters with shallot mignonette (10 oysters)",
+      "markdown": "- 2 shallots, minced as finely as possible\n- 120ml red wine vinegar\n- 1 tsp black peppercorns, freshly cracked\n- 10 oysters, lemon wedges, crushed ice\n1. Mix the shallot, vinegar and pepper. Chill for at least 2 hours, or up to a day, so the shallot mellows. Classic mignonette uses no oil and needs no salt.\n1. Store the oysters cupped side down in the coldest part of the fridge, under a damp tea towel. Never put them in water, on loose ice or in an airtight box, because they need to breathe. Discard any that are open and won't close.\n1. To shuck, hold the oyster in a folded towel, cupped side down. Work the knife into the hinge and twist until it pops. Run the blade along the top shell to cut the muscle, lift off the lid, then slide the knife under the oyster to free it. Keep the liquor and pick out any shell.\n1. Set on crushed ice, which holds them level, with the mignonette and a small spoon in the centre and lemon wedges around the edge."
+    },
+    {
+      "id": "trout-endive",
+      "title": "Endive with smoked trout cream and trout roe (12, 2 each)",
+      "markdown": "- 100g hot-smoked trout, skin removed\n- 150g crème fraîche\n- 1 to 2 tsp freshly grated horseradish, to taste\n- 1 tbsp lemon juice, plus zest to finish\n- 1 tbsp chopped chives\n- 3 heads endive\n- 50g trout roe\n1. Blitz the trout, crème fraîche, horseradish and lemon juice in a food processor until smooth. Stir in the chives. Add pepper but no salt.\n1. Chill for at least 2 hours so it firms up enough to hold a quenelle. It keeps for 2 days.\n1. Separate the endive leaves and keep the best 16 (12 for these and 4 for the fish-free ones), wrapped in damp kitchen paper in the fridge.\n1. Just before serving, shape a small quenelle between two teaspoons dipped in hot water and set it in the base of each leaf. Top with ½ tsp roe and a little lemon zest."
+    },
+    {
+      "id": "fishfree-endive",
+      "title": "Fish-free endive with beetroot and chives (4 leaves, for 1 guest with 2 spare)",
+      "markdown": "- 3 tbsp of the cream base, set aside before the trout goes in\n- 1½ tbsp pickled beetroot, drained and very finely diced\n- 4 endive leaves\n- Chopped chives and lemon zest\n1. Before blitzing the trout, mix 3 tbsp crème fraîche with a little of the horseradish, lemon juice and chives. Keep it in a separate small bowl.\n1. Pat the diced beetroot dry on kitchen paper so it doesn't bleed into the cream.\n1. Just before serving, shape a small quenelle of the cream into each leaf. Top with the beetroot, a few chopped chives and a little lemon zest.\n1. Put these at one end of the platter so the guest can spot them."
+    },
+    {
+      "id": "devils",
+      "title": "Devils on horseback: prunes stuffed with spiced almonds, wrapped in cured ham (about 20)",
+      "markdown": "- 200g stoned prunes\n- 250ml strong hot black tea\n- 2 tbsp Armagnac or brandy\n- 1 strip of orange peel (optional)\n- 10 slices prosciutto or Serrano, halved lengthways\n- 20 whole blanched almonds\n- ½ tsp olive oil, a pinch each of smoked paprika and cayenne, and a pinch of flaky salt\n- Lemon zest and sherry vinegar, to finish\n1. Put the prunes, tea, Armagnac and orange peel in a small pan. Simmer gently, uncovered, for 8 to 10 minutes so the alcohol cooks off.\n1. Leave the prunes to cool in the liquid, then drain and pat completely dry.\n1. Toss the almonds with the olive oil, paprika, cayenne and salt. Toast them at 200°C fan for 6 to 8 minutes, shaking once, until golden. Watch them, as they burn quickly. Leave to cool.\n1. Push a spiced almond into each prune, then wrap it in a strip of ham, seam side down, and secure with a cocktail stick. Lay them on a lined tray, cover and chill.\n1. Take them out 20 to 30 minutes before serving, so they aren't fridge-cold. The ham isn't cooked. Finish with a few drops of sherry vinegar and a little lemon zest."
+    },
+    {
+      "id": "scallop-prep",
+      "title": "Preparing whole scallops",
+      "markdown": "1. Hold the scallop flat side up. Slide a thin knife along the inside of the flat shell to cut the muscle, then lift off the top shell.\n1. Scoop everything out of the curved shell with a spoon.\n1. Pull away the skirt (the frilly edge) and the roe, and throw away the black stomach sac and dark gut. Peel off the small tough side muscle.\n1. Keep the skirts, side muscles and any spare roe for the sauce. Wash the skirts in a colander under running water until there's no grit left.\n1. Rinse the white scallop meat quickly (don't soak it, it absorbs water), pat dry, and chill on kitchen paper, uncovered, until cooking."
+    },
+    {
+      "id": "scallop-sauce",
+      "title": "Scallop trim sauce",
+      "markdown": "- 1 shallot, finely sliced\n- 120g cold unsalted butter, diced\n- Scallop trim (skirts, side muscles, roe)\n- 150ml dry vermouth or dry white wine\n- 200ml water or light fish or chicken stock\n- Juice of ½ lemon\n1. Sweat the shallot in a knob of the butter, then add the trim and cook over a medium-high heat until lightly golden.\n1. Add the vermouth and reduce by two thirds. Add the water or stock and simmer for 10 minutes.\n1. Strain through a fine sieve, pressing hard on the trim, then reduce to about 4 tbsp. This base keeps for a day in the fridge.\n1. To finish, warm the base, then take it off the heat and whisk in the cold butter a few cubes at a time. Add the lemon juice last and season. Keep it warm but don't let it boil, or it will split."
+    },
+    {
+      "id": "pea-puree",
+      "title": "Pea purée",
+      "markdown": "- 500g frozen petits pois\n- 30g butter\n- A small handful of mint leaves\n- Salt and a squeeze of lemon\n1. Simmer the peas in salted water for 2 to 3 minutes until just tender. Keep back a spoonful of whole peas.\n1. Drain, keeping a little cooking water. Blend with the butter, mint and enough water to make a smooth, spoonable purée. Push through a sieve if you want it silky.\n1. Spread it out on a cold tray to cool fast and keep the colour. Reheat gently just before serving."
+    },
+    {
+      "id": "crispy-shallots",
+      "title": "Crispy shallots",
+      "markdown": "- 6 shallots (half for the starter, half for the sprouts)\n- 2 tbsp plain flour\n- About 300ml neutral oil\n- Flaky salt\n1. Slice the shallots into even 2mm rings on a mandoline, then toss in the flour.\n1. Put them in a small pan and cover with cold oil. Heat over a medium heat, stirring often, for 8 to 12 minutes. Fry them in two batches so the pan isn't crowded.\n1. As soon as they are pale gold, lift them out, since they keep colouring. Drain on kitchen paper and salt straight away.\n1. Keep them uncovered somewhere dry for up to a day. Save the strained oil for searing."
+    },
+    {
+      "id": "scallop-sear",
+      "title": "Searing and plating",
+      "markdown": "1. Salt the scallops just before cooking. Heat a little oil in a large heavy pan until very hot.\n1. Lay the scallops in clockwise, without crowding, and leave them for about 90 seconds until well browned.\n1. Turn them, add a knob of butter, and baste for 20 to 30 seconds. Take them off while the centres are still slightly translucent. Cook in two batches.\n1. Spoon purée onto warm plates, add the scallops, then spoon the sauce around. Finish with whole peas, crispy shallots, lemon zest and chives."
+    },
+    {
+      "id": "burrata",
+      "title": "Fish-free starter: burrata with pea purée (for 1 guest)",
+      "markdown": "- ½ to 1 burrata\n- A spoonful of the pea purée and a few whole peas\n- Lemon zest, extra virgin olive oil, flaky salt and black pepper\n- Mint leaves and crispy shallots\n1. Take the burrata out of the fridge when you take out the scallops, so it isn't fridge-cold.\n1. Spoon warm pea purée onto the plate and tear the burrata on top.\n1. Finish with olive oil, lemon zest, salt, pepper, whole peas, mint and crispy shallots. Plate it first, since it needs no cooking. It skips the scallop sauce, which is made from the trim."
+    },
+    {
+      "id": "wellington",
+      "title": "Beef Wellington (makes 2)",
+      "markdown": "Duxelles\n- 750g chestnut mushrooms\n- 2 shallots, 2 garlic cloves, leaves from 4 thyme sprigs\n- 25g butter, salt and pepper\nAssembly\n- 2.5kg beef fillet, trimmed and cut into 2 even pieces\n- 2 tbsp neutral oil\n- 3 tbsp Dijon mustard\n- About 20 slices prosciutto\n- 4 × 320g sheets ready-rolled all-butter puff pastry\n- 2 egg yolks beaten with 1 tbsp milk, for the egg wash\nWith no crepes, the ham is the only layer keeping the mushroom moisture away from the pastry. Cook the duxelles until completely dry, and overlap the ham slices well with no gaps.\n1. Duxelles: Pulse the mushrooms, shallots and garlic in a food processor until very fine. Cook in the butter with the thyme over a medium-high heat, stirring often, until every bit of moisture has gone and it forms a dry paste, about 20 minutes. Season, cool and chill.\n1. Sear: Season the beef well. Sear each piece in a very hot pan for about 1 minute per side, until browned all over. Brush with mustard while hot, then cool completely.\n1. Roll: On a large sheet of cling film, shingle about 10 slices of prosciutto into a rectangle a little longer than the beef, overlapping each slice by about a third. Spread with a thin, even layer of duxelles. Put the beef along the near edge and roll up tightly using the cling film, twisting the ends into a firm log. Repeat with the second piece. Chill for at least 30 minutes.\n1. Wrap: For each Wellington, overlap two sheets of pastry by about 2cm along a long edge, brush the overlap with egg wash, press to seal and roll lightly so it joins and is about 3mm thick. Unwrap a log, place it a third of the way up the pastry, and brush the edges with egg wash. Roll the pastry around it, seal the seam underneath, and trim and tuck the ends. Place seam side down on a lined baking sheet.\n1. Chill: Brush all over with egg wash, score the top lightly and chill for at least 30 minutes, or up to 24 hours. Brush again just before baking.\n1. Bake: Heat the oven to 200°C fan with a large baking sheet inside. Take the Wellingtons out of the fridge 1 hour before baking. Slide them, on their parchment, onto the hot sheet so the base crisps. Bake for 30 to 40 minutes, until the pastry is deep golden and the probe reads 48 to 50°C. Cover loosely with foil if the pastry browns too fast.\n1. Rest: Transfer to a rack and rest uncovered for 15 to 20 minutes before carving with a serrated knife."
+    },
+    {
+      "id": "stock",
+      "title": "Chicken stock (make on 24 December, alongside the jus)",
+      "markdown": "Makes about 1.2 litres, which goes straight into the jus. Chicken wings give a rich stock in 2½ hours; beef bones need 4 or more, which won't fit into the day. Don't salt it, because the jus reduces it further.\n- 1.5kg chicken wings\n- 1 brown onion, halved, skin on\n- 1 carrot, in chunks\n- 2 sticks celery, in chunks\n- 1 tbsp tomato purée\n- A few sprigs of thyme, 1 bay leaf, 6 black peppercorns\n- About 2.5 litres cold water\n1. Heat the fan oven to 200°C. Roast the wings in a roasting tin for about 45 minutes until deep brown, turning once. For the last 20 minutes, brush them with the tomato purée and add the onion, carrot and celery.\n1. Tip everything into your largest pan. Pour a splash of water into the hot tin, scrape up the brown bits and add them to the pan. Cover with the cold water.\n1. Bring slowly to a bare simmer and skim off the scum. Add the herbs and peppercorns. Simmer uncovered without boiling for 2½ hours, topping up with water if the wings poke out.\n1. Strain through a fine sieve. You should have about 1.2 litres; if there's much more, boil it down a little.\n1. Skim off the fat that rises to the top, then add the stock straight to the jus base."
+    },
+    {
+      "id": "jus",
+      "title": "Red wine jus",
+      "markdown": "- 3 shallots, finely sliced, and 1 crushed garlic clove\n- 3 thyme sprigs and 1 bay leaf\n- 500ml red wine and 100ml ruby port\n- 1 litre homemade chicken stock (recipe above)\n- 1 tsp redcurrant jelly\n- A few drops of sherry vinegar\n- 30 to 40g cold butter, diced\n1. Soften the shallots and garlic in a little oil until golden. If you have trimmings from the fillet, brown them first.\n1. Add the herbs, wine and port, and reduce by about two thirds.\n1. Add the stock and simmer until reduced by about half, to 400 to 500ml, skimming as it cooks. It should lightly coat a spoon.\n1. Strain, stir in the redcurrant jelly, and season at the end. Add a few drops of sherry vinegar. It keeps for 3 days in the fridge.\n1. To serve, reheat gently and whisk in the cold butter just before pouring into a warm jug."
+    },
+    {
+      "id": "horseradish-cream",
+      "title": "Horseradish cream",
+      "markdown": "- 3 to 4 tbsp freshly grated horseradish\n- 200g crème fraîche\n- ½ tsp Dijon or English mustard\n- 2 tsp lemon juice or white wine vinegar\n- Pinch of sugar, salt, chopped chives\n1. Grate the horseradish finely, ideally by an open window, since the fumes are strong.\n1. Stir in everything except the chives. Taste and add more horseradish if you want more heat.\n1. Chill for a few hours or overnight so the flavour develops. Taste again before serving and finish with chives."
+    },
+    {
+      "id": "pommes-puree",
+      "title": "Pommes purée",
+      "markdown": "- 1.3kg floury potatoes (Maris Piper), similar size, unpeeled\n- 260g cold unsalted butter, diced\n- 200 to 250ml whole milk, hot\n- Salt\n1. Cover the potatoes with cold salted water, bring to the boil and simmer for 30 to 40 minutes until very soft.\n1. Drain, peel while hot (hold them in a tea towel), and pass through a ricer or food mill back into the dry pan. Never use a food processor, which makes the mash gluey.\n1. Stir over a low heat for 1 minute to drive off steam.\n1. Beat in the cold butter a few cubes at a time with a wooden spoon, adding a splash of hot milk between additions, until it is glossy, soft and almost pourable. Season.\n1. To hold, press baking parchment onto the surface and keep warm over a pan of barely simmering water for up to an hour, or cool it and reheat it in the microwave as the Christmas Day timeline does. Loosen with a little hot milk before serving."
+    },
+    {
+      "id": "sprout-salad",
+      "title": "Warm roast sprout salad with endive, radicchio, crispy ham and shallots",
+      "markdown": "This reuses ingredients from elsewhere in the meal: endive from the canapés, prosciutto from the Wellington, sherry vinegar from the prunes, and a double batch of the crispy shallots.\n- 700g small Brussels sprouts\n- 2 tbsp neutral oil, salt and black pepper\n- 2 heads endive and 1 small head radicchio\n- 6 slices prosciutto\n- About half the crispy shallots (a double batch; see the starter recipes)\n- Dressing: 4 tbsp extra virgin olive oil, 1½ tbsp sherry vinegar, 1 tsp Dijon mustard, salt and pepper\n1. On 24 December, trim and halve the sprouts and chill them on a tray lined with a tea towel. Shake the dressing ingredients together in a jar and chill.\n1. Also on the 24th, crisp the ham: lay the slices flat on a parchment-lined tray and bake at 200°C fan for 8 to 10 minutes, until they darken and stop bubbling. They crisp further as they cool. Keep them airtight at room temperature with the shallots.\n1. On Christmas Day at 2:45, toss the sprouts with the oil, salt and pepper and spread them cut side down in one layer on the preheated baking sheet. Roast at 220 to 230°C fan (as hot as the oven goes) for 15 to 20 minutes, until the cut sides are deeply charred. Take them out while they still have some bite, as they cook a little more when reheated. Leave them on the tray at room temperature.\n1. At 3:30, halve the endive lengthways, cut out the core and slice it finely. Quarter the radicchio, cut out the core and slice it into thin ribbons. Toss both with a squeeze of lemon so the endive doesn't brown, and chill in a bag.\n1. At 5:45, put the sprouts back in the 200°C oven for 6 to 8 minutes to warm through.\n1. Just before serving, toss the hot sprouts with the endive, radicchio and most of the dressing in a wide bowl, and taste for salt and vinegar. Break the ham into shards and scatter it over with the shallots at the last moment, so they stay crisp."
+    },
+    {
+      "id": "carrots",
+      "title": "Glazed carrots and parsnips",
+      "markdown": "- 500g carrots and 500g parsnips\n- 2 to 3 tbsp olive oil\n- 4 thyme sprigs, 1 cinnamon stick, 2 star anise\n- 1 to 2 tbsp runny honey\n- A splash of water and 2 knobs of butter\n1. Peel and cut into similar-sized batons, removing any woody parsnip core.\n1. Heat the oil in a large sauté pan, add the vegetables, thyme and spices, and season.\n1. Cook over a medium heat for 15 to 20 minutes, turning often, until golden and nearly tender.\n1. Drizzle in the honey and cook until the vegetables start to caramelise. Add a splash of water, turn up the heat and cook for 2 to 3 minutes until it evaporates.\n1. Stir in the butter to glaze. You can par-cook them up to step 3 in the morning and finish just before serving."
+    },
+    {
+      "id": "red-cabbage",
+      "title": "Red wine braised red cabbage",
+      "markdown": "- 1 red cabbage (about 1kg), quartered, cored and finely shredded\n- 1 red onion, finely sliced\n- 40g butter\n- 1 cinnamon stick, 4 cloves, 6 juniper berries (lightly crushed), 2 bay leaves\n- 300ml red wine\n- 3 tbsp red wine vinegar\n- 2 tbsp light muscovado sugar\n- 2 tbsp redcurrant jelly\n1. Melt the butter in a large lidded pan and soften the onion for 5 minutes without colouring. Stir in the spices and cook for 1 to 2 minutes until fragrant.\n1. Add the cabbage, sugar and vinegar, season well and toss to coat. Pour in the wine and bring to a simmer.\n1. Cover and cook gently for 1 to 1½ hours, stirring now and then, until very tender. Add a splash of water if it catches.\n1. Take the lid off for the last 15 minutes so the liquid reduces to a glossy coating. Stir in the redcurrant jelly, then balance the sweet and sour with more sugar or vinegar. Remove the whole spices and bay.\n1. Cool and chill. Reheat gently on the hob until piping hot."
+    },
+    {
+      "id": "pecan-pie",
+      "title": "Maple-honey pecan pie (one 23cm pie, serves 7 with a slice spare)",
+      "markdown": "Melissa Clark's recipe from NYT Cooking, which uses maple syrup, honey and browned butter instead of corn syrup. Temperatures here are converted for a fan oven. Bake it on Christmas Day between 12:30 and 2:30pm, and it needs at least 2 hours to cool.\n- 1 × 320g sheet ready-rolled shortcrust pastry, and a little flour for rolling\n- 115g unsalted butter\n- 85g maple syrup\n- 85g honey\n- 185g light brown (muscovado) sugar. The recipe uses 110g brown sugar plus 75g maple sugar; maple sugar is hard to find in the UK, so use brown sugar for all of it\n- 3 large eggs, at room temperature\n- 1 tsp vanilla extract\n- ½ tsp fine salt\n- 180g pecan halves\n- 1 tbsp bourbon (optional) and flaky sea salt to finish (optional)\n1. Line a 23cm metal pie tin with the pastry and crimp the edge. Freeze for 30 minutes. A metal tin needs no blind baking; a glass dish does. Heat the oven to 180°C fan with a baking sheet on the middle shelf.\n1. Melt the butter in a pan and cook for about 5 minutes until it smells nutty and turns golden brown. Add the maple syrup and simmer for 2 to 3 minutes until it thickens slightly. Take it off the heat, whisk in the honey and leave to cool for at least 10 minutes.\n1. Whisk the sugar, eggs, vanilla, salt and bourbon (if using). Slowly whisk in the syrup mixture, scraping in the brown bits.\n1. Scatter the pecans in the frozen case and pour the filling over. Bake on the hot sheet for 10 minutes, then turn the oven down to 160°C fan and bake for 35 to 45 minutes more, until the centre has puffed and turned golden brown.\n1. Cool on a rack for at least 2 hours. Serve warm or at room temperature with Peacock's ice cream; to warm it, give it 10 to 15 minutes at 140°C fan."
+    },
+    {
+      "id": "cheese",
+      "title": "Cheese course",
+      "markdown": "Three cheeses from Neal's Yard Dairy, served after the pecan pie, in the British way. Two are British and the blue is Irish. There's about 880g in total, roughly 125g per person, so expect plenty left for Boxing Day.\n\n| Cheese | Style | Amount | Serve with |\n| Lincolnshire Poacher | Hard, raw cow's milk. A cross between West Country cheddar and Comté, nutty and savoury | 250g | Chutney or quince paste, crackers, celery |\n| Little Rollright | Soft washed rind in a spruce band, from the Cotswolds. Rich and spoonable, like Reblochon | 1 whole 250g cheese | Crackers, or a spoon |\n| Cashel Blue | Creamy, mellow cow's milk blue from Tipperary, Ireland | Quarter, 350 to 410g | Pear, crackers, a glass of Maury |\n\nThe Neal's Yard Christmas Accompaniments Selection (Medium) goes on the board too. It provides the chutney, crackers and quince paste.\n1. Keep the cheese wrapped in waxed or baking paper in the salad drawer of the fridge, not on the balcony.\n1. When you sit down for the starter, take out the Lincolnshire Poacher and Rollright so they reach room temperature. Leave the Cashel Blue in the fridge until the main is served, since blue cheese is best slightly cool.\n1. Set the board out from mildest to strongest: Lincolnshire Poacher, Rollright, then Cashel Blue, each with its own knife. Cut the top rind off the Rollright so guests can spoon it out. Slice the pears just before serving so they don't brown.\n1. Wrap any leftovers in fresh paper for Boxing Day."
+    }
+  ],
+  "prepList": [
+    {
+      "group": "In the fridge",
+      "items": [
+        "2 Wellingtons, wrapped and egg-washed, on lined baking sheets",
+        "Red cabbage, braised",
+        "Jus base, without the butter",
+        "Horseradish cream",
+        "Mignonette and sprout dressing",
+        "Smoked trout cream",
+        "Fish-free cream base and diced beetroot",
+        "Scallops, cleaned, on kitchen paper",
+        "Scallop trim sauce base",
+        "Pea purée",
+        "Devils on horseback, stuffed and wrapped, on a lined tray, covered",
+        "Sprouts, halved and dried, on a tray lined with a tea towel",
+        "Carrots and parsnips, par-cooked",
+        "Endive leaves in damp kitchen paper",
+        "Oysters, cupped side down under a damp cloth",
+        "Cheeses, wrapped in paper, and the burrata",
+        "Trout roe, cold-smoked trout for breakfast, butter, pickled beetroot. Ice cream in the freezer"
+      ]
+    },
+    {
+      "group": "At room temperature",
+      "items": [
+        "Crispy shallots and crispy ham, in airtight containers",
+        "Pie ingredients set out together: pastry (fridge), pecans, syrups, sugar, vanilla, eggs",
+        "Potatoes, peeled or not, ready to boil"
+      ]
+    },
+    {
+      "group": "On the balcony",
+      "items": [
+        "All the wine, with the Fronsac, Mâcon and Faugères standing upright",
+        "Any spare whole veg, to free up fridge space"
+      ]
+    },
+    {
+      "group": "Ready to use",
+      "items": [
+        "Probe thermometer, oyster knife",
+        "Serving platter and ice for the oysters",
+        "Decanter for the Fronsac and Mâcon",
+        "Plates and serving dishes for each course"
+      ]
+    }
+  ],
+  "equipment": [
+    "Digital probe thermometer",
+    "Spider or slotted spoon, and trays lined with kitchen paper",
+    "Oyster knife and a thick tea towel",
+    "Small sharp knife or dessert spoon for opening scallops",
+    "Large heavy frying pan (cast iron or carbon steel) for searing beef and scallops",
+    "Large sauté pan for the carrots and parsnips",
+    "Large lidded pan for the red cabbage, a stockpot of at least 5 litres and a roasting tin for the stock",
+    "4 to 5 saucepans, including one small pan for the scallop sauce",
+    "Two teaspoons and a mug of hot water, for shaping quenelles",
+    "Potato ricer or food mill",
+    "Fine sieve",
+    "Blender or stick blender",
+    "Food processor (for mushrooms and trout cream)",
+    "Mandoline",
+    "Microplane for zest and horseradish",
+    "Microwave-safe bowls with covers for the pea purée, pommes purée and red cabbage. Small bowls for the creams and garnishes",
+    "4 large baking sheets or trays (2 for the Wellingtons, 1 to preheat in the oven, 1 for roasting the sprouts; on the 24th the spare ones cool the duxelles and pea purée and crisp the ham) and baking parchment",
+    "Cling film",
+    "Rolling pin and pastry brush, plus a 23cm (9-inch) metal pie tin for the pie. Not glass, or the base needs blind baking",
+    "Large platter or tray for crushed ice",
+    "Warm jug for the jus and a bowl for the horseradish cream"
+  ]
+}
